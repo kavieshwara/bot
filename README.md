@@ -1,69 +1,56 @@
-# English Teacher Agent with Tavus Avatar
+# LiveKit Voice Agent Console Dashboard
 
-An English teacher AI that helps Tamil speakers learn English with virtual avatar support, deployed on Render.
+This is a full-stack web application that provides a dashboard-style console panel where users can create and manage LiveKit-based voice agents.
 
-## Features
+## Tech Stack
 
-- Voice conversation with Google Realtime API
-- Visual avatar support via Tavus
-- English teaching with multilingual understanding
-- Grammar correction and pronunciation help
-- Friendly conversation practice
+- **Frontend:** React, Vite, TailwindCSS, Axios, React Router, React Hot Toast
+- **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, Bcrypt, CORS, Dotenv, LiveKit Server SDK
 
-## Deployment to Render
+## Setup Instructions
 
-This application is configured for deployment to Render with the following components:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/livekit-voice-agent-console-dashboard.git
+   ```
 
-1. `render.yaml` - Defines the Render service configuration
-2. `Dockerfile` - Container configuration for the application
-3. `render_app.py` - Special entry point for Render deployment with health checks
+2. **Install backend dependencies:**
+   ```bash
+   cd backend
+   npm install
+   ```
 
-### Environment Variables
+3. **Install frontend dependencies:**
+   ```bash
+   cd ../frontend
+   npm install
+   ```
 
-The following environment variables need to be configured in your Render dashboard:
+4. **Set up environment variables:**
+   - Create a `.env` file in the `backend` directory and add the following:
+     ```
+     MONGODB_URI=mongodb://localhost:27017/livekit-dashboard
+     JWT_SECRET=your_jwt_secret
+     LIVEKIT_API_KEY=your_livekit_api_key
+     LIVEKIT_API_SECRET=your_livekit_api_secret
+     ```
+   - Create a `.env` file in the `frontend` directory and add the following:
+     ```
+     VITE_API_URL=http://localhost:5000/api
+     ```
 
-- `LIVEKIT_URL` - Your LiveKit server URL
-- `LIVEKIT_API_KEY` - Your LiveKit API key
-- `LIVEKIT_API_SECRET` - Your LiveKit API secret
-- `GOOGLE_API_KEY` - Your Google API key for Gemini
-- `TAVUS_API_KEY` - Your Tavus API key
-- `TAVUS_REPLICA_ID` - Your Tavus Replica ID
-- `TAVUS_PERSONA_ID` - Your Tavus Persona ID
+5. **Run the backend server:**
+   ```bash
+   cd ../backend
+   npm run dev
+   ```
 
-### Deployment Steps
+6. **Run the frontend development server:**
+   ```bash
+   cd ../frontend
+   npm run dev
+   ```
 
-1. Fork this repository to your GitHub account
-2. Create a new Web Service on Render
-3. Connect it to your forked repository
-4. Configure the environment variables listed above
-5. Deploy the service
+## LiveKit Integration
 
-The application will automatically bind to the PORT environment variable provided by Render and includes a health check endpoint at `/health`.
-
-## Local Development
-
-### Installation
-
-```bash
-pip install -r requirements.txt
-```
-
-### Running the Agent
-
-```bash
-# Console mode
-python agent.py console
-
-# Playground connection mode
-python agent.py dev
-
-# Background mode
-python agent.py background
-
-# Render deployment mode (for testing)
-python agent.py render
-```
-
-## Usage
-
-Once deployed, the agent will be available at your Render URL. The health check endpoint is available at `/health`.
+The backend uses the LiveKit Server SDK to generate access tokens for the test agent feature. The `testAgent` controller function in `backend/src/controllers/agent.controller.js` is responsible for generating the token. The frontend will use this token to connect to the LiveKit server.
